@@ -15,25 +15,34 @@ def execute(source):
     sts_rg = 0
     prbs = 0
     prb_list = []
+
+    for key, value in content.items():
+        if key != 'documents' and isinstance(value, list):
+            prbs += 1
+            prb_list.append({'loc':key,'prb':'悬空对象', 'deal':'放进documents'})
     
     for doc in content['documents']:
-        asts += len(doc['assertions'])
-        for ast in doc['assertions']:
-            try:
-                if ast['status'] == '有据':
-                    sts_yj += 1
-                elif ast['status'] == '矛盾':
-                    sts_md += 1
-                elif ast['status'] == '未覆盖':
-                    sts_wfg += 1
-                elif ast['status'] == '需人工判定':
-                    sts_rg += 1
-                else:
+        if len(doc['assertions']) > 0:
+            asts += len(doc['assertions'])
+            for ast in doc['assertions']:
+                try:
+                    if ast['status'] == '有据':
+                        sts_yj += 1
+                    elif ast['status'] == '矛盾':
+                        sts_md += 1
+                    elif ast['status'] == '未覆盖':
+                        sts_wfg += 1
+                    elif ast['status'] == '需人工判定':
+                        sts_rg += 1
+                    else:
+                        prbs += 1
+                        prb_list.append({'loc':ast['id'], 'prb':'status值不合法', 'deal':'替换为合法值：'})
+                except KeyError:
                     prbs += 1
-                    prb_list.append({'loc':ast['id'], 'prb':'status值不合法', 'deal':'替换为合法值：'})
-            except KeyError:
-                prbs += 1
-                prb_list.append({'loc':ast['id'], 'prb':'缺少status字段', 'deal':'添加字段'})
+                    prb_list.append({'loc':ast['id'], 'prb':'缺少status字段', 'deal':'添加字段'})
+        else:
+            prbs += 1
+            prb_list.append({'loc':doc['file'], 'prb':'断言为空', 'deal':'添加断言'})
 
     return docs, asts, sts_yj, sts_md, sts_wfg, sts_rg, prbs, prb_list
 def display(docs, asts, sts_yj, sts_md, sts_wfg, sts_rg, prbs, prb_list):
@@ -58,7 +67,7 @@ def main():
 
     with open(target, 'w') as f:
         f.write(result)
-        
+
     assert docs == 2
     assert asts == 5
     assert sts_yj == 1
