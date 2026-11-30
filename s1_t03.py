@@ -12,8 +12,7 @@ def main():
     target = args.target
 
     load_dotenv(override=True)
-    # key = os.getenv('SILICON_API_KEY')
-    key = ''
+    key = os.getenv('SILICON_API_KEY')
     url = os.getenv('SILICON_BASE_URL')
     model = os.getenv('SILICON_MODEL')
     messages = [
@@ -28,10 +27,11 @@ def main():
             model=model,
             messages=messages        )
         print(dict(response))
-        request_result = f'== 请求字段对应 ==\n字段\t取值\t来源\nmodel\t{model}\tSILICON_MODEL\nbase url\t{url}\tSILICON_BASE_URL\nmessages\t{messages}\t用户提问\n'
-        response_result = f'== 响应字段对应 ==\n字段\t实际返回值\nchoices[0].message.content\t{response.choices[0].message.content}\nusage.prompt_tokens\t{response.usage.prompt_tokens}\nusage.completion_tokens\t{response.usage.completion_tokens}\nusage.total_tokens\t{response.usage.total_tokens}\nfinish_reason\t该服务未返回'
+        
+        request_result = f'== 请求字段对应 ==\n字段\t取值\t来源\nmodel\t{model}\tSILICON_MODEL\nbase url\t{url}\tSILICON_BASE_URL\nmessages\t{messages}\t用户提问\n\n'
+        response_result = f'== 响应字段对应 ==\n字段\t实际返回值\nchoices[0].message.content\t{response.choices[0].message.content}\nusage.prompt_tokens\t{response.usage.prompt_tokens}\nusage.completion_tokens\t{response.usage.completion_tokens}\nusage.total_tokens\t{response.usage.total_tokens}\nfinish_reason\t{response.choices[0].finish_reason}\n\n'
 
-        result = request_result + response_result
+        result = request_result + response_result+str(response)
         print(result)
         with open(target, 'w') as f:
             f.write(result)

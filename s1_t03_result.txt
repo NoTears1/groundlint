@@ -3,21 +3,15 @@
 model	Qwen/Qwen3-8B	SILICON_MODEL
 base url	https://api.siliconflow.cn/v1	SILICON_BASE_URL
 messages	[{'role': 'user', 'content': 'who are you'}]	用户提问
+
 == 响应字段对应 ==
 字段	实际返回值
 choices[0].message.content	
 
-Hello! I'm Qwen, a large language model developed by Alibaba Cloud's Tongyi Lab. My main functions include answering questions, creating text (like articles, stories, poems), coding, and more. I can help with tasks such as:
-
-- **Answering questions** on a wide range of topics.
-- **Writing** essays, scripts, emails, or creative content.
-- **Translating** between multiple languages.
-- **Coding** in various programming languages.
-- **Solving problems** through logical reasoning or mathematical calculations.
-- **Engaging in conversations** to provide assistance or discussion.
-
-I'm designed to be versatile and helpful, so feel free to ask me anything! 😊 If you have a specific question or need help with something, just let me know.
+Hello! I am Qwen, a large language model developed by Alibaba Cloud. I am designed to assist with a wide range of tasks, such as answering questions, creative writing, coding, and more. My goal is to provide helpful, accurate, and friendly support to users like you. How can I assist you today? 😊
 usage.prompt_tokens	11
-usage.completion_tokens	399
-usage.total_tokens	410
-finish_reason	该服务未返回
+usage.completion_tokens	202
+usage.total_tokens	213
+finish_reason	stop
+
+ChatCompletion(id='01a22aa00efe4f0dc517742e147e897d', choices=[Choice(finish_reason='stop', index=0, logprobs=None, message=ChatCompletionMessage(content='\n\nHello! I am Qwen, a large language model developed by Alibaba Cloud. I am designed to assist with a wide range of tasks, such as answering questions, creative writing, coding, and more. My goal is to provide helpful, accurate, and friendly support to users like you. How can I assist you today? 😊', refusal=None, role='assistant', annotations=None, audio=None, function_call=None, tool_calls=None, reasoning_content='\nOkay, the user asked, "who are you?" I need to respond appropriately. I should start by introducing myself as Qwen, the large language model developed by Alibaba Cloud. Then explain my capabilities, like answering questions, creative writing, and coding. But I have to make sure not to mention any specific training data details. Also, I should keep the tone friendly and invite them to ask anything. Let me check if there\'s anything else they might need. Maybe mention that I can help with various tasks and stay updated on the latest information. Wait, I should avoid any technical jargon and keep it simple. Alright, that should cover it.\n'))], created=1796011462, model='Qwen/Qwen3-8B', object='chat.completion', metadata=None, moderation=None, service_tier=None, system_fingerprint='', usage=CompletionUsage(completion_tokens=202, prompt_tokens=11, total_tokens=213, completion_tokens_details=CompletionTokensDetails(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=134, rejected_prediction_tokens=None, text_tokens=None), prompt_tokens_details=PromptTokensDetails(audio_tokens=None, cache_write_tokens=None, cached_tokens=0, image_tokens=None, text_tokens=None), prompt_cache_hit_tokens=0, prompt_cache_miss_tokens=11))
