@@ -85,3 +85,13 @@ hint: See PEP 668 for the detailed specification.
 改了模型名，发现还不行，原来是`load_dotenv()`不直接覆盖同名环境变量，加了`override=True`才好了
 
 测试无密钥情况下，不知道报错原文在哪里
+
+## S1_T04
+
+### 看文档时的疑问或新知识
+
+流式输出的response的delta，T03里好像没有
+`getattr()`是新见的方法
+`print()`里可以控制终端打印的颜色
+`print()`的`flush`参数的作用
+问AI怎么流式输出到文件

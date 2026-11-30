@@ -1,0 +1,13 @@
+== 流式逐块输出 ==
+
+Okay, the user asked, "who are you." I need to explain my identity clearly. First, I should mention that I am a large language model developed by Alibaba Cloud. It's important to highlight my name, Qwen, and my purpose as an AI assistant. I should also note that I can help with various tasks like answering questions, creating content, and programming. But I need to be concise and avoid too much technical detail. Maybe start with a friendly greeting, then state my name, developer, and main functions. Also, make sure to invite them to ask any questions. Let me check if I'm missing anything. Oh, right, I should mention that I'm trained on a vast amount of text data to provide accurate and helpful responses. That adds value. Alright, structure it with a welcome, introduction, functions, and an invitation to assist. Keep the tone friendly and approachable. Let me put that together now.
+
+
+Hello! I am Qwen, a large language model developed by Alibaba Cloud. My main purpose is to assist you with a wide range of tasks, such as answering questions, creating content, writing code, translating languages, and more. I am designed to be helpful, efficient, and friendly, and I can communicate in multiple languages. How can I assist you today? 😊
+
+== 结束事件 ==
+观察到的结束标志：只打印了思考过程和content，没观察到
+最后一块的finish_reason：stop
+
+== 与非流式的差别 ==
+同样的请求，非流式需要等到全部发送完才能输出，而流式则收到就会输出，如何判断收完不知道，非流式直接一次输出所有结果，流式输出内容不变了应该就收完了
