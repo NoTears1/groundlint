@@ -48,3 +48,40 @@ topn：错误处理时，怎么判断会发生什么类型的error，（type err
     3. 未覆盖：1
     4. 需人工判定：0
 4. 数据问题：4
+
+## S1-T03
+
+在开始的时候，发现没装`python-dotenv`，于是用`pip install python-dotenv`安装。
+发现连`pip`都没装，于是先装`pip`，`sudo apt install python3-pip`
+又报错：
+```text
+error: externally-managed-environment
+
+× This environment is externally managed
+╰─> To install Python packages system-wide, try apt install
+    python3-xyz, where xyz is the package you are trying to
+    install.
+
+    If you wish to install a non-Debian-packaged Python package,
+    create a virtual environment using python3 -m venv path/to/venv.
+    Then use path/to/venv/bin/python and path/to/venv/bin/pip. Make
+    sure you have python3-full installed.
+
+    If you wish to install a non-Debian packaged Python application,
+    it may be easiest to use pipx install xyz, which will manage a
+    virtual environment for you. Make sure you have pipx installed.
+
+    See /usr/share/doc/python3.14/README.venv for more information.
+
+note: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.
+hint: See PEP 668 for the detailed specification.
+```
+问AI，发现是不能直接装在系统python，需要先装虚拟环境。
+装虚拟环境的时候发现`venv`模块也没装。
+一切做完才装好`python -m pip install python-dotenv`
+
+环境解决以后，又遇到了openai.notfounderror，问了AI，可能是模型名不对。
+发现硅基流动的同一个模型不同地方提供的模型名不唯一。
+改了模型名，发现还不行，原来是`load_dotenv()`不直接覆盖同名环境变量，加了`override=True`才好了
+
+测试无密钥情况下，不知道报错原文在哪里

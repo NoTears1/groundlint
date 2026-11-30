@@ -1,0 +1,23 @@
+== 请求字段对应 ==
+字段	取值	来源
+model	Qwen/Qwen3-8B	SILICON_MODEL
+base url	https://api.siliconflow.cn/v1	SILICON_BASE_URL
+messages	[{'role': 'user', 'content': 'who are you'}]	用户提问
+== 响应字段对应 ==
+字段	实际返回值
+choices[0].message.content	
+
+Hello! I'm Qwen, a large language model developed by Alibaba Cloud's Tongyi Lab. My main functions include answering questions, creating text (like articles, stories, poems), coding, and more. I can help with tasks such as:
+
+- **Answering questions** on a wide range of topics.
+- **Writing** essays, scripts, emails, or creative content.
+- **Translating** between multiple languages.
+- **Coding** in various programming languages.
+- **Solving problems** through logical reasoning or mathematical calculations.
+- **Engaging in conversations** to provide assistance or discussion.
+
+I'm designed to be versatile and helpful, so feel free to ask me anything! 😊 If you have a specific question or need help with something, just let me know.
+usage.prompt_tokens	11
+usage.completion_tokens	399
+usage.total_tokens	410
+finish_reason	该服务未返回
