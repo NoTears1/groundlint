@@ -1,0 +1,60 @@
+== 流式逐块输出 ==
+
+Okay, the user is asking, "who are you?" I need to respond appropriately. First,
+
+== 中断说明 ==
+怎么制造的中断：中途Ctrl+C 
+看到的报错原文：
+Traceback (most recent call last):
+  File "/home/wmy/projects/groundlint/s1_t04.py", line 55, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/wmy/projects/groundlint/s1_t04.py", line 32, in main
+    for chunk in response:
+                 ^^^^^^^^
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/openai/_streaming.py", line 52, in __iter__
+    for item in self._iterator:
+                ^^^^^^^^^^^^^^
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/openai/_streaming.py", line 71, in __stream__
+    for sse in iterator:
+               ^^^^^^^^
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/openai/_streaming.py", line 57, in _iter_events
+    yield from self._decoder.iter_bytes(self.response.iter_bytes())
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/openai/_streaming.py", line 373, in iter_bytes
+    for chunk in iterator:
+                 ^^^^^^^^
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/httpx2/_models.py", line 906, in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ~~~~~~~~~~~~~^^
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/httpx2/_models.py", line 961, in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/httpx2/_client.py", line 138, in __iter__
+    yield from self._stream
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/httpx2/_transports/default.py", line 121, in __iter__
+    yield from self._httpcore_stream
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/httpcore2/_sync/connection_pool.py", line 427, in __iter__
+    for chunk in iterator:
+                 ^^^^^^^^
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/httpcore2/_sync/http11.py", line 320, in __iter__
+    raise exc
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/httpcore2/_sync/http11.py", line 312, in __iter__
+    for chunk in iterator:
+                 ^^^^^^^^
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/httpcore2/_sync/http11.py", line 188, in _receive_response_body
+    event = self._receive_event(timeout=timeout)
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/httpcore2/_sync/http11.py", line 200, in _receive_event
+    data = self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/httpcore2/_backends/sync.py", line 128, in read
+    return self._sock.recv(max_bytes)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.14/ssl.py", line 1285, in recv
+    return self.read(buflen)
+           ~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/ssl.py", line 1140, in read
+    return self._sslobj.read(len)
+           ~~~~~~~~~~~~~~~~~^^^^^
+KeyboardInterrupt
+
+退出码：130
+为什么半段输出不能当成功：半段输出是异常的非预期结果，退出码也不是0。

@@ -42,7 +42,7 @@ def main():
                     print(content, end="", file=f, flush=True)
             finish_reason = chunk.choices[0].finish_reason
                 
-        print()
+        print(response)
         result = f'\n\n== 结束事件 ==\n观察到的结束标志：只打印了思考过程和content，没观察到\n最后一块的finish_reason：{finish_reason}\n\n== 与非流式的差别 ==\n同样的请求，非流式需要等到全部发送完才能输出，而流式则收到就会输出，如何判断收完不知道，非流式直接一次输出所有结果，流式输出内容不变了应该就收完了\n'
 
         with open(target, 'a') as f:
