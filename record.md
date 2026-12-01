@@ -94,4 +94,10 @@ hint: See PEP 668 for the detailed specification.
 `getattr()`是新见的方法
 `print()`里可以控制终端打印的颜色
 `print()`的`flush`参数的作用
-问AI怎么流式输出到文件
+问了AI怎么流式输出到文件
+
+### 用requests方式实现时的新知识
+
+`iter_lines()`方法
+示例里的delta代表什么
+几种finish_reason的含义
