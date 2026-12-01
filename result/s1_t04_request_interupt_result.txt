@@ -1,1 +1,34 @@
 == 流式逐块输出 ==
+
+Hello! I am Qwen, a large language model developed by Alibaba Cloud. I am designed to assist with a wide range of tasks, including answering questions,
+手动中断Traceback (most recent call last):
+  File "/home/wmy/projects/groundlint/s1_t04_request.py", line 50, in main
+    for chunk in response.iter_lines():
+                 ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/requests/models.py", line 1008, in iter_lines
+    for chunk in self.iter_content(
+                 ~~~~~~~~~~~~~~~~~^
+        chunk_size=chunk_size, decode_unicode=decode_unicode
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/requests/models.py", line 937, in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/urllib3/response.py", line 1284, in stream
+    yield from self.read_chunked(amt, decode_content=decode_content)
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/urllib3/response.py", line 1459, in read_chunked
+    self._update_chunk_length()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/wmy/projects/groundlint/.venv/lib/python3.14/site-packages/urllib3/response.py", line 1367, in _update_chunk_length
+    line = self._fp.fp.readline(_MAX_CHUNK_LINE_LENGTH + 1)  # type: ignore[union-attr]
+  File "/usr/lib/python3.14/socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+KeyboardInterrupt
+

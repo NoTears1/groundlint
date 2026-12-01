@@ -101,3 +101,4 @@ hint: See PEP 668 for the detailed specification.
 `iter_lines()`方法
 示例里的delta代表什么
 几种finish_reason的含义
+用`traceback.format_exc()`捕获报错

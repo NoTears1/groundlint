@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 import os
 import sys
 import argparse
+import traceback
 
 def main():
 
@@ -69,8 +70,11 @@ def main():
             return 1
     except InterruptedError as e:
         print(f"异常中断：{e}")
+        return 1
     except KeyboardInterrupt as e:
-        print(f"手动中断")
+        with open(target, 'a') as f:
+            print(f"\n手动中断{traceback.format_exc()}", file=f)
+        return 1
 
 if __name__ == "__main__":
     raise SystemExit(main())
