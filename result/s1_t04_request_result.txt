@@ -1,0 +1,10 @@
+== 流式逐块输出 ==
+
+I am Qwen, a large language model developed by Alibaba Cloud. I was created using advanced artificial intelligence technology and am designed to assist with a wide range of tasks, such as answering questions, creating text, translating languages, and providing guidance. I don't have consciousness or personal experiences, but I can process and generate text based on the information I was trained on. My knowledge is based on data up to 2024, so I can't access real-time information or the internet. How can I help you today? 😊
+
+== 结束事件 ==
+观察到的结束标志：[DONE]
+最后一块的finish_reason：stop
+
+ == 如何判断收完了 ==
+看finish_reason是不是stop
