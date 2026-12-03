@@ -1,6 +1,4 @@
 == 流式逐块输出 ==
-
-Hello! I am Qwen, a large language model developed by Alibaba Cloud. I am designed to assist with a wide range of tasks, including answering questions,
 手动中断Traceback (most recent call last):
   File "/home/wmy/projects/groundlint/s1_t04_request.py", line 50, in main
     for chunk in response.iter_lines():
