@@ -124,3 +124,14 @@ hint: See PEP 668 for the detailed specification.
 
 == 验收回答 ==
 只有网络问题需要重试，其他问题要先检查本地的代码或配置
+
+== timeout真跑验证 ==
+怎么制造的：通过把`timeout`参数设得极小（1）
+看到的异常类型：openai.APITimeoutError
+退出码：1
+
+## S1_T07
+
+### 遇到的问题
+
+1.不会简单地读语料前30行
