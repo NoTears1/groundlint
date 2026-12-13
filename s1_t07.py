@@ -5,6 +5,7 @@ from openai import OpenAI
 import openai
 import argparse
 from dotenv import load_dotenv
+import json
 
 def main():
 
@@ -12,10 +13,12 @@ def main():
     parser.add_argument('--corpus', default=Path(__file__).parent/'corpus/corpus_sample.txt')
     parser.add_argument('--prompt', default=Path(__file__).parent/'prompts/extract_assertions.txt')
     parser.add_argument('--target', default=Path(__file__).parent/'result/s1_t07_result.txt')
+    parser.add_argument('--json', default=Path(__file__).parent/'result/s1_t07_json.json')
     args = parser.parse_args()
     corpus = args.corpus
     prompt = args.prompt
     target = args.target
+    json_path = args.json
 
     load_dotenv()
     url = os.getenv('SILICON_BASE_URL')
@@ -52,6 +55,11 @@ def main():
             content = getattr(delta, 'content', None)
             if content:
                 whole_content += content
+        try:
+            content_json = json.loads(whole_content)
+            Path(json_path).write_text(whole_content)
+        except json.JSONDecodeError as e:
+            print("json解析错误")
         result += f'输入：{keyword}\n输出原文：{whole_content}'
         with open(target, 'a') as f:
             f.write(result)
