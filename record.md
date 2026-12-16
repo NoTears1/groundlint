@@ -135,3 +135,35 @@ hint: See PEP 668 for the detailed specification.
 ### 遇到的问题
 
 1.不会简单地读语料前30行
+
+## S1_T08
+
+### 遇到的问题
+
+处理response还是不熟，需要抄前面的代码
+获取数据库所有表名的sql不会
+表名不能有`-`
+sqlite查不到的返回值是`(None,)`
+insert sql要给变量加引号，更深层的是，如何避免插入值中的引号问题，要用参数化查询
+需要更高效的测试方法，写完以后再测试太多问题了，问题一个一个冒出来
+
+### Readme
+
+== 启动方式 ==
+直接运行脚本
+环境变量配置base url、model、api key
+== 历史如何保存与恢复 ==
+保存至data\messages.db数据库，在用户结束对话（输入exit）或对话因apistatus异常中断时写入
+== 用量信息 ==
+一次流式delta的：CompletionUsage(completion_tokens=330, prompt_tokens=10, total_tokens=340, completion_tokens_details=CompletionTokensDetails(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=251, rejected_prediction_tokens=None, text_tokens=None), prompt_tokens_details=PromptTokensDetails(audio_tokens=None, cache_write_tokens=None, cached_tokens=0, image_tokens=None, text_tokens=None), prompt_cache_hit_tokens=0, prompt_cache_miss_tokens=10)
+
+### record
+== 独立变式声明 ==
+基本都是我自己写的，一些比如参数化查询、sqlite3的用法等问了AI或看了文档
+== 真实耗时 ==
+编程+调试大约3h
+== 验收回答 ==
+第一次启动没有历史是正常现象，因为第一次就不存在历史；
+历史存在但读不出来说明程序或数据是有问题的
+== SQLite选择说明 ==
+未换
