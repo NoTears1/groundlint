@@ -3,6 +3,8 @@ from pathlib import Path
 import argparse
 from datetime import datetime
 import json
+import re
+
 def one_line_inspect(line):
     is_null = 0
     problems = 0
@@ -37,10 +39,15 @@ def one_line_inspect(line):
                     num = float(item.strip())
                     if num < 0:
                         problems += 1
-                        problem_type.append('金额非法')
+                        problem_type.append('金额非法-负数-疑似冲销')
                 except ValueError:
                     problems += 1
-                    problem_type.append('金额非法')
+                    if re.match(r'.,.', item.strip()):
+                        problem_type.append('金额非法-存在千分位')
+                    elif re.match(r'\D', item.strip()):
+                        problem_type.append('金额非法-非数字')
+                    elif re.match(r'\d.', item.strip()):
+                        problem_type.append('金额非法-带单位')
         elif i == 5 :
             if item == '':
                 problems += 1
@@ -94,6 +101,7 @@ def main():
         if line_dict.get(key, 0):
             problems += 1
             problem_type.append('重复')
+            problem_dict[int(line_dict[key])].append('重复')
             fail_lines += 2
         else:
             line_dict[key] = str(i+2)
