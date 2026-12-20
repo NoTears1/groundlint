@@ -63,7 +63,7 @@ def one_line_inspect(line):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', default=Path(__file__).parent/'corpus/expenses_dirty.csv')
-    parser.add_argument('--target', default=Path(__file__).parent/'result/s2_t02_result.json')
+    parser.add_argument('--target', default=Path(__file__).parent/'result/s2_t01_result.json')
     args = parser.parse_args()
     source = args.source
     target = args.target
@@ -71,12 +71,17 @@ def main():
 
     fail_lines = 0
     problems = 0
-
-    with open(source, 'r') as f:
-        data = csv.reader(f)
-        # print(list(data))
-        pure = list(data)[1:]
-
+    try:
+        with open(source, 'r') as f:
+            data = csv.reader(f)
+            # print(list(data))
+            pure = list(data)[1:]
+    except FileNotFoundError as e:
+        print(f"文件{source}不存在")
+        return 1
+    except UnicodeDecodeError as e:
+        print(f"文件{source}编码为非utf-8")
+        return 2
     line_dict = {}
     problem_dict = {}
     result = {}
